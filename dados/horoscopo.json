@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-01T05:00-03:00",
+ "atualizado_em": "2026-12-01T16:04-03:00",
  "dias": [
   {
    "data": "2026-12-01",
@@ -11,7 +11,17 @@
      "texto": "Um gesto de carinho fará toda a diferença. No amor, os sentimentos ficam mais claros.",
      "dica": "Dica: reserve um tempo só para você.",
      "numero": 46,
-     "cor": "Branco"
+     "cor": "Branco",
+     "bicho": {
+      "grupo": 21,
+      "nome": "Touro",
+      "dezenas": [
+       "81",
+       "82",
+       "83",
+       "84"
+      ]
+     }
     },
     {
      "id": "touro",
@@ -20,7 +30,17 @@
      "texto": "Boas companhias deixam o dia mais leve. No amor, seja você mesmo, sem máscaras.",
      "dica": "Dica: resolva primeiro o mais difícil.",
      "numero": 40,
-     "cor": "Vermelho"
+     "cor": "Vermelho",
+     "bicho": {
+      "grupo": 5,
+      "nome": "Cachorro",
+      "dezenas": [
+       "17",
+       "18",
+       "19",
+       "20"
+      ]
+     }
     },
     {
      "id": "gemeos",
@@ -29,7 +49,17 @@
      "texto": "Hoje é bom para começar um novo hábito. No amor, alguém do seu convívio pode se aproximar.",
      "dica": "Dica: evite falar mal de quem não está presente.",
      "numero": 42,
-     "cor": "Prata"
+     "cor": "Prata",
+     "bicho": {
+      "grupo": 18,
+      "nome": "Porco",
+      "dezenas": [
+       "69",
+       "70",
+       "71",
+       "72"
+      ]
+     }
     },
     {
      "id": "cancer",
@@ -38,7 +68,17 @@
      "texto": "Hoje o dia pede mais ação e menos espera. No amor, não tenha pressa: tudo no seu tempo.",
      "dica": "Dica: ouça uma música que você ama.",
      "numero": 42,
-     "cor": "Vinho"
+     "cor": "Vinho",
+     "bicho": {
+      "grupo": 20,
+      "nome": "Peru",
+      "dezenas": [
+       "77",
+       "78",
+       "79",
+       "80"
+      ]
+     }
     },
     {
      "id": "leao",
@@ -47,7 +87,17 @@
      "texto": "Ideias guardadas há tempo ganham força agora. No amor, deixe o ciúme de lado.",
      "dica": "Dica: cuide bem de quem cuida de você.",
      "numero": 31,
-     "cor": "Turquesa"
+     "cor": "Turquesa",
+     "bicho": {
+      "grupo": 11,
+      "nome": "Cavalo",
+      "dezenas": [
+       "41",
+       "42",
+       "43",
+       "44"
+      ]
+     }
     },
     {
      "id": "virgem",
@@ -56,7 +106,17 @@
      "texto": "Momento de olhar para frente com confiança. No amor, seu charme estará irresistível.",
      "dica": "Dica: mantenha o foco nas prioridades.",
      "numero": 21,
-     "cor": "Amarelo"
+     "cor": "Amarelo",
+     "bicho": {
+      "grupo": 1,
+      "nome": "Avestruz",
+      "dezenas": [
+       "01",
+       "02",
+       "03",
+       "04"
+      ]
+     }
     },
     {
      "id": "libra",
@@ -65,7 +125,17 @@
      "texto": "O dia favorece conversas sinceras e novos acordos. No amor, o carinho do dia a dia faz a diferença.",
      "dica": "Dica: saia um pouco ao ar livre.",
      "numero": 18,
-     "cor": "Lilás"
+     "cor": "Lilás",
+     "bicho": {
+      "grupo": 14,
+      "nome": "Gato",
+      "dezenas": [
+       "53",
+       "54",
+       "55",
+       "56"
+      ]
+     }
     },
     {
      "id": "escorpiao",
@@ -74,7 +144,17 @@
      "texto": "O dia é favorável para resolver papéis e documentos. No amor, faça planos juntos para o futuro.",
      "dica": "Dica: planeje o próximo fim de semana.",
      "numero": 22,
-     "cor": "Rosa"
+     "cor": "Rosa",
+     "bicho": {
+      "grupo": 7,
+      "nome": "Carneiro",
+      "dezenas": [
+       "25",
+       "26",
+       "27",
+       "28"
+      ]
+     }
     },
     {
      "id": "sagitario",
@@ -83,7 +163,17 @@
      "texto": "A intuição estará afiada hoje, confie no que sente. No amor, uma lembrança boa aproxima o casal.",
      "dica": "Dica: leia algumas páginas de um bom livro.",
      "numero": 11,
-     "cor": "Verde"
+     "cor": "Verde",
+     "bicho": {
+      "grupo": 24,
+      "nome": "Veado",
+      "dezenas": [
+       "93",
+       "94",
+       "95",
+       "96"
+      ]
+     }
     },
     {
      "id": "capricornio",
@@ -92,7 +182,17 @@
      "texto": "Novas oportunidades começam a aparecer. No amor, planeje um programa diferente.",
      "dica": "Dica: deixe o celular de lado no jantar.",
      "numero": 24,
-     "cor": "Dourado"
+     "cor": "Dourado",
+     "bicho": {
+      "grupo": 9,
+      "nome": "Cobra",
+      "dezenas": [
+       "33",
+       "34",
+       "35",
+       "36"
+      ]
+     }
     },
     {
      "id": "aquario",
@@ -101,7 +201,17 @@
      "texto": "Hoje é dia de sair da zona de conforto. No amor, a confiança é o ponto forte do dia.",
      "dica": "Dica: respire fundo antes de responder.",
      "numero": 16,
-     "cor": "Laranja"
+     "cor": "Laranja",
+     "bicho": {
+      "grupo": 8,
+      "nome": "Camelo",
+      "dezenas": [
+       "29",
+       "30",
+       "31",
+       "32"
+      ]
+     }
     },
     {
      "id": "peixes",
@@ -110,7 +220,17 @@
      "texto": "Um contato antigo pode reaparecer. No amor, o companheirismo será destaque.",
      "dica": "Dica: termine o dia com uma boa conversa.",
      "numero": 20,
-     "cor": "Azul"
+     "cor": "Azul",
+     "bicho": {
+      "grupo": 6,
+      "nome": "Cabra",
+      "dezenas": [
+       "21",
+       "22",
+       "23",
+       "24"
+      ]
+     }
     }
    ]
   },
@@ -124,7 +244,17 @@
      "texto": "Boas energias cercam os seus projetos pessoais. No trabalho, aposte em soluções simples.",
      "dica": "Dica: planeje o cardápio da semana.",
      "numero": 19,
-     "cor": "Branco"
+     "cor": "Branco",
+     "bicho": {
+      "grupo": 7,
+      "nome": "Carneiro",
+      "dezenas": [
+       "25",
+       "26",
+       "27",
+       "28"
+      ]
+     }
     },
     {
      "id": "touro",
@@ -133,7 +263,17 @@
      "texto": "Bom momento para retomar um projeto parado. Nas finanças, evite assumir novas dívidas.",
      "dica": "Dica: faça uma surpresa para alguém.",
      "numero": 44,
-     "cor": "Lilás"
+     "cor": "Lilás",
+     "bicho": {
+      "grupo": 23,
+      "nome": "Urso",
+      "dezenas": [
+       "89",
+       "90",
+       "91",
+       "92"
+      ]
+     }
     },
     {
      "id": "gemeos",
@@ -142,7 +282,17 @@
      "texto": "Seu bom humor vai contagiar quem estiver por perto. No trabalho, evite fofocas e foque no seu.",
      "dica": "Dica: comece algo novo hoje.",
      "numero": 29,
-     "cor": "Prata"
+     "cor": "Prata",
+     "bicho": {
+      "grupo": 16,
+      "nome": "Leão",
+      "dezenas": [
+       "61",
+       "62",
+       "63",
+       "64"
+      ]
+     }
     },
     {
      "id": "cancer",
@@ -151,7 +301,17 @@
      "texto": "A rotina fica mais leve com um pouco de música. No trabalho, o dia é ótimo para planejar.",
      "dica": "Dica: aprenda com os erros e siga em frente.",
      "numero": 44,
-     "cor": "Laranja"
+     "cor": "Laranja",
+     "bicho": {
+      "grupo": 13,
+      "nome": "Galo",
+      "dezenas": [
+       "49",
+       "50",
+       "51",
+       "52"
+      ]
+     }
     },
     {
      "id": "leao",
@@ -160,7 +320,17 @@
      "texto": "Sua generosidade será recompensada. No trabalho, celebre as pequenas vitórias.",
      "dica": "Dica: não compare a sua vida com a dos outros.",
      "numero": 15,
-     "cor": "Vermelho"
+     "cor": "Vermelho",
+     "bicho": {
+      "grupo": 14,
+      "nome": "Gato",
+      "dezenas": [
+       "53",
+       "54",
+       "55",
+       "56"
+      ]
+     }
     },
     {
      "id": "virgem",
@@ -169,7 +339,17 @@
      "texto": "Novas pessoas trazem novos ares. No trabalho, a comunicação estará fluindo.",
      "dica": "Dica: diminua o ritmo e aproveite o momento.",
      "numero": 54,
-     "cor": "Dourado"
+     "cor": "Dourado",
+     "bicho": {
+      "grupo": 20,
+      "nome": "Peru",
+      "dezenas": [
+       "77",
+       "78",
+       "79",
+       "80"
+      ]
+     }
     },
     {
      "id": "libra",
@@ -178,7 +358,17 @@
      "texto": "Boas notícias podem chegar de quem você menos espera. Nas finanças, o dia favorece negociar dívidas.",
      "dica": "Dica: separe um tempo para a família.",
      "numero": 10,
-     "cor": "Vinho"
+     "cor": "Vinho",
+     "bicho": {
+      "grupo": 10,
+      "nome": "Coelho",
+      "dezenas": [
+       "37",
+       "38",
+       "39",
+       "40"
+      ]
+     }
     },
     {
      "id": "escorpiao",
@@ -187,7 +377,17 @@
      "texto": "Dia de ouvir mais e falar menos. No trabalho, um projeto ganha força.",
      "dica": "Dica: aproveite os pequenos prazeres.",
      "numero": 46,
-     "cor": "Azul"
+     "cor": "Azul",
+     "bicho": {
+      "grupo": 18,
+      "nome": "Porco",
+      "dezenas": [
+       "69",
+       "70",
+       "71",
+       "72"
+      ]
+     }
     },
     {
      "id": "sagitario",
@@ -196,7 +396,17 @@
      "texto": "O dia traz estabilidade e segurança. No trabalho, atenção aos prazos.",
      "dica": "Dica: converse olhando nos olhos.",
      "numero": 50,
-     "cor": "Verde"
+     "cor": "Verde",
+     "bicho": {
+      "grupo": 4,
+      "nome": "Borboleta",
+      "dezenas": [
+       "13",
+       "14",
+       "15",
+       "16"
+      ]
+     }
     },
     {
      "id": "capricornio",
@@ -205,7 +415,17 @@
      "texto": "A semana ganha um novo ritmo a partir de hoje. No trabalho, seja paciente com os colegas.",
      "dica": "Dica: anote seus sonhos e metas.",
      "numero": 45,
-     "cor": "Rosa"
+     "cor": "Rosa",
+     "bicho": {
+      "grupo": 2,
+      "nome": "Águia",
+      "dezenas": [
+       "05",
+       "06",
+       "07",
+       "08"
+      ]
+     }
     },
     {
      "id": "aquario",
@@ -214,7 +434,17 @@
      "texto": "Você vai se sentir valorizado hoje. Nas finanças, a paciência trará bons resultados.",
      "dica": "Dica: anote um compromisso importante.",
      "numero": 30,
-     "cor": "Turquesa"
+     "cor": "Turquesa",
+     "bicho": {
+      "grupo": 22,
+      "nome": "Tigre",
+      "dezenas": [
+       "85",
+       "86",
+       "87",
+       "88"
+      ]
+     }
     },
     {
      "id": "peixes",
@@ -223,7 +453,17 @@
      "texto": "O dia traz equilíbrio entre obrigações e lazer. Nas finanças, compras por impulso devem ser evitadas.",
      "dica": "Dica: evite excesso de doces hoje.",
      "numero": 33,
-     "cor": "Amarelo"
+     "cor": "Amarelo",
+     "bicho": {
+      "grupo": 25,
+      "nome": "Vaca",
+      "dezenas": [
+       "97",
+       "98",
+       "99",
+       "00"
+      ]
+     }
     }
    ]
   },
@@ -237,7 +477,17 @@
      "texto": "O dia é de renovação e esperança. No amor, a sinceridade vai encantar.",
      "dica": "Dica: faça um carinho em um bichinho.",
      "numero": 13,
-     "cor": "Turquesa"
+     "cor": "Turquesa",
+     "bicho": {
+      "grupo": 24,
+      "nome": "Veado",
+      "dezenas": [
+       "93",
+       "94",
+       "95",
+       "96"
+      ]
+     }
     },
     {
      "id": "touro",
@@ -246,7 +496,17 @@
      "texto": "A curiosidade vai te levar a boas descobertas. No amor, uma mensagem carinhosa vai alegrar alguém.",
      "dica": "Dica: ligue para alguém de quem sente falta.",
      "numero": 51,
-     "cor": "Prata"
+     "cor": "Prata",
+     "bicho": {
+      "grupo": 6,
+      "nome": "Cabra",
+      "dezenas": [
+       "21",
+       "22",
+       "23",
+       "24"
+      ]
+     }
     },
     {
      "id": "gemeos",
@@ -255,7 +515,17 @@
      "texto": "Uma pequena vitória vai encher você de orgulho. No amor, cuide de quem cuida de você.",
      "dica": "Dica: dê risada sem medo.",
      "numero": 31,
-     "cor": "Branco"
+     "cor": "Branco",
+     "bicho": {
+      "grupo": 23,
+      "nome": "Urso",
+      "dezenas": [
+       "89",
+       "90",
+       "91",
+       "92"
+      ]
+     }
     },
     {
      "id": "cancer",
@@ -264,7 +534,17 @@
      "texto": "O astral favorece encontros e confraternizações. No amor, a delicadeza fará toda a diferença.",
      "dica": "Dica: evite gastos por impulso.",
      "numero": 49,
-     "cor": "Lilás"
+     "cor": "Lilás",
+     "bicho": {
+      "grupo": 2,
+      "nome": "Águia",
+      "dezenas": [
+       "05",
+       "06",
+       "07",
+       "08"
+      ]
+     }
     },
     {
      "id": "leao",
@@ -273,7 +553,17 @@
      "texto": "Seu jeito sincero vai conquistar simpatia. No amor, olhe com mais carinho para os detalhes.",
      "dica": "Dica: confie mais em você.",
      "numero": 35,
-     "cor": "Amarelo"
+     "cor": "Amarelo",
+     "bicho": {
+      "grupo": 13,
+      "nome": "Galo",
+      "dezenas": [
+       "49",
+       "50",
+       "51",
+       "52"
+      ]
+     }
     },
     {
      "id": "virgem",
@@ -282,7 +572,17 @@
      "texto": "Uma surpresa agradável pode mudar o seu humor. No amor, faça uma surpresa simples e sincera.",
      "dica": "Dica: organize as fotos do celular.",
      "numero": 34,
-     "cor": "Verde"
+     "cor": "Verde",
+     "bicho": {
+      "grupo": 8,
+      "nome": "Camelo",
+      "dezenas": [
+       "29",
+       "30",
+       "31",
+       "32"
+      ]
+     }
     },
     {
      "id": "libra",
@@ -291,7 +591,17 @@
      "texto": "Uma surpresa boa pode chegar à sua porta. No amor, a cumplicidade estará em alta.",
      "dica": "Dica: organize a agenda logo cedo.",
      "numero": 4,
-     "cor": "Vinho"
+     "cor": "Vinho",
+     "bicho": {
+      "grupo": 15,
+      "nome": "Jacaré",
+      "dezenas": [
+       "57",
+       "58",
+       "59",
+       "60"
+      ]
+     }
     },
     {
      "id": "escorpiao",
@@ -300,7 +610,17 @@
      "texto": "Você vai se surpreender com a própria força. No amor, a leveza será o melhor caminho.",
      "dica": "Dica: aproveite o pôr do sol.",
      "numero": 21,
-     "cor": "Laranja"
+     "cor": "Laranja",
+     "bicho": {
+      "grupo": 18,
+      "nome": "Porco",
+      "dezenas": [
+       "69",
+       "70",
+       "71",
+       "72"
+      ]
+     }
     },
     {
      "id": "sagitario",
@@ -309,7 +629,17 @@
      "texto": "Planejar com calma trará segurança para as decisões. No amor, a calma traz segurança à relação.",
      "dica": "Dica: tome um banho relaxante à noite.",
      "numero": 7,
-     "cor": "Azul"
+     "cor": "Azul",
+     "bicho": {
+      "grupo": 11,
+      "nome": "Cavalo",
+      "dezenas": [
+       "41",
+       "42",
+       "43",
+       "44"
+      ]
+     }
     },
     {
      "id": "capricornio",
@@ -318,7 +648,17 @@
      "texto": "Sua alegria vai abrir portas. No amor, a química estará em alta.",
      "dica": "Dica: use mais a criatividade.",
      "numero": 31,
-     "cor": "Vermelho"
+     "cor": "Vermelho",
+     "bicho": {
+      "grupo": 12,
+      "nome": "Elefante",
+      "dezenas": [
+       "45",
+       "46",
+       "47",
+       "48"
+      ]
+     }
     },
     {
      "id": "aquario",
@@ -327,7 +667,17 @@
      "texto": "Sua sensibilidade estará mais aguçada. No amor, a confiança aumenta a cada dia.",
      "dica": "Dica: escute com atenção antes de opinar.",
      "numero": 1,
-     "cor": "Rosa"
+     "cor": "Rosa",
+     "bicho": {
+      "grupo": 14,
+      "nome": "Gato",
+      "dezenas": [
+       "53",
+       "54",
+       "55",
+       "56"
+      ]
+     }
     },
     {
      "id": "peixes",
@@ -336,7 +686,17 @@
      "texto": "Hoje é dia de cuidar do seu cantinho. No amor, deixe o passado para trás e siga em frente.",
      "dica": "Dica: faça uma boa ação hoje.",
      "numero": 1,
-     "cor": "Dourado"
+     "cor": "Dourado",
+     "bicho": {
+      "grupo": 17,
+      "nome": "Macaco",
+      "dezenas": [
+       "65",
+       "66",
+       "67",
+       "68"
+      ]
+     }
     }
    ]
   }

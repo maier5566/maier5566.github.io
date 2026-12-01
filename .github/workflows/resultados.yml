@@ -28,7 +28,7 @@ jobs:
 
       - name: Salvar no repositorio (so se mudou)
         run: |
-          git add dados/
+          git add dados/ index.html
           if git diff --cached --quiet; then
             echo "Sem novidades."
             exit 0

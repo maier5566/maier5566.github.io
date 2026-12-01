@@ -103,6 +103,8 @@ var BICHOS=['Avestruz','Águia','Burro','Borboleta','Cachorro','Cabra','Carneiro
 /* Qual tabela mostrar: ?t=0 (a primeira/mais recente), ?t=1, ... */
 var QUAL=parseInt((location.search.match(/[?&]t=(\d+)/)||[0,0])[1],10);
 var ultimo=null, ultimaVert=null;
+/* O robô do GitHub atualiza a linha abaixo com o último resultado */
+/*DADOS_INICIO*/var EMBUTIDO={"fonte":"https://www.ojogodobicho.com/deu_no_poste.htm","atualizado_em":"2026-12-01T03:57:10-03:00","tabelas":[{"titulo":"Deu no poste","cabecalho":["","PPT","PTM","PT","PTV","PTN","COR"],"linhas":[["1","9126-7","7048-12","3010-3","9256-14","6678-20","7282-21"],["2","1283-21","5347-12","2003-1","0530-8","1586-22","6535-9"],["3","9364-16","2701-1","2280-20","8450-13","6165-17","6569-18"],["4","0139-10","1936-9","2525-7","1891-23","0183-21","1231-8"],["5","0712-3","3102-1","9312-3","1365-17","5193-24","6150-13"],["6","0624-6","0134-9","9130-8","1492-23","9805-2","7767-17"],["7","708-2","685-22","029-8","905-2","591-23","587-22"]]},{"titulo":"Arquivo completo desde 2024","cabecalho":["DATA","TIPO","1º","2º","3º","4º","5º"],"linhas":[["29/11","FED","2204","1140","2659","1341","3775"],["29/11","PT","8820","5378","9887","9649","7334"],["29/11","PTV","7975","1074","2098","9569","7276"]]}]};/*DADOS_FIM*/
 
 function dois(n){return (n<10?'0':'')+n;}
 function emPe(){return window.innerHeight>window.innerWidth;}
@@ -161,8 +163,12 @@ function ajustar(){
   var tam=Math.round(Math.min(area.clientWidth,area.clientHeight)/5);
   tab.style.fontSize=tam+'px';
   var tz=tab.getElementsByTagName('td');for(var j=0;j<tz.length;j++){tz[j].style.paddingTop=tz[j].style.paddingBottom='';}
-  while(tam>10&&(tab.offsetHeight>area.clientHeight-2||tab.offsetWidth>area.clientWidth-2)){
-    tam-=1; tab.style.fontSize=tam+'px';
+  /* Busca rápida do maior tamanho que cabe (poucas medições, bom para TV Box lenta) */
+  var W=area.clientWidth-2, H=area.clientHeight-2, lo=10, hi=tam;
+  function cabe(t){tab.style.fontSize=t+'px';return tab.offsetHeight<=H&&tab.offsetWidth<=W;}
+  if(!cabe(hi)){
+    while(hi-lo>1){var mid=(lo+hi)>>1; if(cabe(mid)) lo=mid; else hi=mid;}
+    tam=lo; tab.style.fontSize=tam+'px';
   }
   /* Se sobrar altura (tela em pé), espaça as linhas para preencher */
   var tds=tab.getElementsByTagName('td'), linhas=tab.getElementsByTagName('tr').length;
@@ -203,8 +209,12 @@ window.onresize=girou;
 window.addEventListener('orientationchange',function(){setTimeout(girou,300);});
 relogio();
 setInterval(relogio,15000);
-/* Mostra na hora o último resultado guardado nesta TV, e depois busca o novo */
-(function(){var d=guardado();if(d){try{desenhar(d);}catch(e){}}})();
+/* Mostra na hora o resultado que já vem dentro da página (ou o guardado na TV, se for mais novo) */
+(function(){
+  var g=guardado(), d=EMBUTIDO;
+  if(g&&(!d||(g.atualizado_em||'')>(d.atualizado_em||''))) d=g;
+  if(d){try{desenhar(d);}catch(e){}}
+})();
 carregar();
 setInterval(carregar,5*60*1000);
 </script>

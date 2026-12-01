@@ -15,6 +15,22 @@ from html.parser import HTMLParser
 
 URL = "https://www.ojogodobicho.com/deu_no_poste.htm"
 SAIDA = os.path.join(os.path.dirname(__file__), "..", "dados", "resultados.json")
+PAGINA = os.path.join(os.path.dirname(__file__), "..", "index.html")
+MARCA = re.compile(r"/\*DADOS_INICIO\*/.*?/\*DADOS_FIM\*/", re.S)
+
+
+def embutir(dados):
+    """Coloca o resultado dentro do index.html, para a TV mostrar na hora, sem esperar outra busca."""
+    try:
+        with open(PAGINA, encoding="utf-8") as f:
+            html = f.read()
+    except OSError:
+        return
+    js = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    novo = MARCA.sub(lambda _: "/*DADOS_INICIO*/var EMBUTIDO=" + js + ";/*DADOS_FIM*/", html, count=1)
+    if novo != html:
+        with open(PAGINA, "w", encoding="utf-8") as f:
+            f.write(novo)
 MAX_TABELAS = 6
 NUMERO = re.compile(r"^\d{3,4}(-\d)?$")
 
@@ -145,6 +161,7 @@ def main():
         pass
     if antigo.get("tabelas") == tabelas:
         print("Resultados iguais aos ja salvos. Nada a fazer.")
+        embutir(antigo)   # garante que a pagina tambem tem o ultimo resultado
         return 0
 
     agora = datetime.now(timezone(timedelta(hours=-3)))   # horario de Brasilia
@@ -156,6 +173,7 @@ def main():
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     with open(SAIDA, "w", encoding="utf-8") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)
+    embutir(dados)
     print(f"Salvo: {len(tabelas)} tabela(s).")
     return 0
 

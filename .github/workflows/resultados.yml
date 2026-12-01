@@ -1,12 +1,17 @@
 name: Buscar resultados do bicho
 
+# O relógio automático do GitHub (schedule) às vezes demora horas ou nem dispara.
+# Por isso cada execução busca os resultados várias vezes (a cada 10 min, por ~50 min)
+# e, no fim, dispara a próxima execução sozinha. O schedule fica como reserva:
+# se a corrente parar, ele a reinicia.
 on:
   schedule:
-    - cron: "*/10 * * * *"   # a cada 10 minutos (o GitHub pode atrasar)
-  workflow_dispatch:          # botao "Run workflow" para rodar na hora
+    - cron: "7,37 * * * *"
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: resultados
@@ -15,7 +20,7 @@ concurrency:
 jobs:
   buscar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
 
@@ -23,18 +28,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Buscar resultados
-        run: python scripts/buscar_resultados.py
-
-      - name: Salvar no repositorio (so se mudou)
+      - name: Buscar resultados a cada 10 minutos
         run: |
-          git add dados/ index.html
-          if git diff --cached --quiet; then
-            echo "Sem novidades."
-            exit 0
-          fi
           git config user.name "robo-resultados"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Atualiza resultados"
-          git pull --rebase
-          git push
+          for volta in 1 2 3 4 5 6; do
+            echo "== Busca $volta - $(TZ=America/Sao_Paulo date '+%d/%m %H:%M') =="
+            git pull -q --rebase || true
+            python scripts/buscar_resultados.py || true
+            git add dados/ index.html
+            if git diff --cached --quiet; then
+              echo "Sem novidades."
+            else
+              git commit -q -m "Atualiza resultados"
+              for t in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            fi
+            if [ "$volta" -lt 6 ]; then sleep 540; fi
+          done
+
+      - name: Disparar a próxima execução
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run resultados.yml --ref main -R "$GITHUB_REPOSITORY"

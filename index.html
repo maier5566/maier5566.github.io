@@ -125,7 +125,8 @@ function desenhar(dados){
   var v=emPe(); ultimaVert=v; ultimo=dados;
   var a=dados.atualizado_em||'', m=a.match(/(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);
   var tit=t.titulo||'';
-  if(!/\d\d\/\d\d/.test(tit)&&m){tit='Resultado do dia '+m[3]+'/'+m[2]+'/'+m[1];}
+  /* O site não informa a data da tabela; não inventamos uma */
+  if(!/\d\d\/\d\d/.test(tit)){tit='Deu no Poste · Últimos resultados';}
   document.getElementById('faixa').textContent=(tit||'Resultado do dia').toUpperCase();
   var h='<div class="moldura" id="tab"><table>';
   if(t.cabecalho&&t.cabecalho.length){

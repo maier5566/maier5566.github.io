@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" style="background:#0b4d0b">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#0b4d0b">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Deu no Poste SP</title>
 <style>
@@ -202,6 +203,8 @@ window.onresize=girou;
 window.addEventListener('orientationchange',function(){setTimeout(girou,300);});
 relogio();
 setInterval(relogio,15000);
+/* Mostra na hora o último resultado guardado nesta TV, e depois busca o novo */
+(function(){var d=guardado();if(d){try{desenhar(d);}catch(e){}}})();
 carregar();
 setInterval(carregar,5*60*1000);
 </script>

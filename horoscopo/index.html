@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR" style="background:#0b4d0b">
+<html lang="pt-BR" style="background:#24272b">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#0b4d0b">
+<meta name="theme-color" content="#24272b">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Horóscopo do Dia</title>
 <style>
@@ -10,23 +10,23 @@
 html,body{height:100%;overflow:hidden}
 body{
   color:#fff;font-family:"Arial Black",Arial,Helvetica,sans-serif;font-weight:900;overflow:hidden;position:relative;
-  background:#0b4d0b;
-  background:radial-gradient(ellipse at 50% 30%,#46c43a 0%,#1f8f1f 30%,#0c5a0c 65%,#063006 100%);
+  background:#24272b;
+  background:radial-gradient(ellipse at 50% 30%,#5c636b 0%,#3b4046 30%,#26292d 65%,#141618 100%);
 }
 .brilho{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
-.b1{width:150vw;height:90vh;left:-25vw;top:-70vh;border-bottom:.9vmin solid #ffd23a;box-shadow:0 1.5vmin 3vmin -1vmin rgba(255,210,58,.55);transform:rotate(-6deg)}
-.b2{width:130vw;height:80vh;left:-10vw;bottom:-66vh;border-top:.9vmin solid #ffd23a;box-shadow:0 -1.5vmin 3vmin -1vmin rgba(255,210,58,.55);transform:rotate(-8deg)}
-.b3{width:120vw;height:120vh;left:-116vw;top:-10vh;border-right:.7vmin solid rgba(255,220,90,.85);box-shadow:1vmin 0 3vmin -1vmin rgba(255,210,58,.5)}
-.b4{width:120vw;height:120vh;right:-116vw;top:-5vh;border-left:.7vmin solid rgba(255,220,90,.85);box-shadow:-1vmin 0 3vmin -1vmin rgba(255,210,58,.5)}
-.estrela{position:absolute;z-index:0;color:#fff7c0;opacity:.55;font-family:Arial,sans-serif;pointer-events:none}
+.b1{width:150vw;height:90vh;left:-25vw;top:-70vh;border-bottom:.9vmin solid #ff8a1f;box-shadow:0 1.5vmin 3vmin -1vmin rgba(255,138,31,.55);transform:rotate(-6deg)}
+.b2{width:130vw;height:80vh;left:-10vw;bottom:-66vh;border-top:.9vmin solid #ff8a1f;box-shadow:0 -1.5vmin 3vmin -1vmin rgba(255,138,31,.55);transform:rotate(-8deg)}
+.b3{width:120vw;height:120vh;left:-116vw;top:-10vh;border-right:.7vmin solid rgba(255,160,70,.85);box-shadow:1vmin 0 3vmin -1vmin rgba(255,138,31,.5)}
+.b4{width:120vw;height:120vh;right:-116vw;top:-5vh;border-left:.7vmin solid rgba(255,160,70,.85);box-shadow:-1vmin 0 3vmin -1vmin rgba(255,138,31,.5)}
+.estrela{position:absolute;z-index:0;color:#ffd0a0;opacity:.55;font-family:Arial,sans-serif;pointer-events:none}
 
 #tela{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;padding:1vmin 2vmin 1.2vmin}
 #topo{width:100%;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-#logo{height:15vmin;width:15vmin;filter:drop-shadow(0 0 1.6vmin rgba(255,170,0,.7))}
+#logo{height:15vmin;width:15vmin;filter:drop-shadow(0 0 1.6vmin rgba(255,120,0,.7))}
 .pilula{
   display:flex;align-items:center;border-radius:6vmin;padding:.8vmin 2.6vmin;
-  background:linear-gradient(#0f6a12,#054008);border:.45vmin solid #ffd23a;
-  box-shadow:0 0 1.6vmin rgba(255,210,58,.6),inset 0 .4vmin .8vmin rgba(255,255,255,.15);
+  background:linear-gradient(#41464d,#1f2226);border:.45vmin solid #ff8a1f;
+  box-shadow:0 0 1.6vmin rgba(255,138,31,.6),inset 0 .4vmin .8vmin rgba(255,255,255,.15);
   font-family:Arial,Helvetica,sans-serif;font-weight:bold;white-space:nowrap
 }
 .pilula svg{width:4.2vmin;height:4.2vmin;margin-right:1.5vmin;flex-shrink:0}
@@ -34,9 +34,9 @@ body{
 #hora{font-size:4.6vmin;font-family:"Arial Black",Arial,sans-serif;font-weight:900;min-width:22vw;justify-content:center}
 #faixa{
   flex-shrink:0;margin:.8vmin 0 1.2vmin;padding:.4vmin 5vmin;border-radius:5vmin;
-  background:linear-gradient(#fff27a,#ffd21f 45%,#e8a800);
-  border:.35vmin solid #fff6b0;box-shadow:0 .5vmin 1.5vmin rgba(0,0,0,.4),0 0 2vmin rgba(255,215,60,.6);
-  color:#0b3d0b;font-style:italic;font-size:3.6vmin;text-align:center;white-space:nowrap
+  background:linear-gradient(#ffc07a,#ff8a1f 45%,#e06200);
+  border:.35vmin solid #ffd3a3;box-shadow:0 .5vmin 1.5vmin rgba(0,0,0,.4),0 0 2vmin rgba(255,140,40,.6);
+  color:#202326;font-style:italic;font-size:3.6vmin;text-align:center;white-space:nowrap
 }
 /* Cartões dos signos */
 #area{flex:1;min-height:0;width:100%;position:relative}
@@ -44,25 +44,25 @@ body{
 #cartoes.some{opacity:0}
 .cartao{
   flex:1;min-width:0;margin:0 1vmin;display:flex;flex-direction:column;overflow:hidden;
-  border:.5vmin solid #ffd23a;border-radius:2.2vmin;padding:1.6vmin 2vmin;
-  background:linear-gradient(#0c6410,#053d08);
-  box-shadow:0 0 2.2vmin rgba(255,210,58,.7),0 1vmin 2vmin rgba(0,0,0,.45)
+  border:.5vmin solid #ff8a1f;border-radius:2.2vmin;padding:1.6vmin 2vmin;
+  background:linear-gradient(#3b4047,#1e2125);
+  box-shadow:0 0 2.2vmin rgba(255,138,31,.7),0 1vmin 2vmin rgba(0,0,0,.45)
 }
 .cab{display:flex;align-items:center;flex-shrink:0}
 .medalha{
   width:3.1em;height:3.1em;flex-shrink:0;border-radius:50%;margin-right:.5em;
-  background:radial-gradient(circle at 35% 30%,#fff7b0,#ffd21f 45%,#c98a00);
-  border:.12em solid #fff3a0;box-shadow:0 0 .5em rgba(255,210,58,.8);display:flex;align-items:center;justify-content:center
+  background:radial-gradient(circle at 35% 30%,#ffd9b0,#ff8a1f 45%,#c25200);
+  border:.12em solid #ffd3a3;box-shadow:0 0 .5em rgba(255,138,31,.8);display:flex;align-items:center;justify-content:center
 }
 .medalha svg{width:2em;height:2em}
-.nome{color:#ffd21f;font-style:italic;font-size:1.75em;line-height:1;text-shadow:0 .06em 0 #7a5200,0 0 .2em rgba(0,0,0,.6);white-space:nowrap}
+.nome{color:#ff9a2e;font-style:italic;font-size:1.75em;line-height:1;text-shadow:0 .06em 0 #5a2800,0 0 .2em rgba(0,0,0,.6);white-space:nowrap}
 .nome.m{font-size:1.5em}.nome.l{font-size:1.3em}
-.periodo{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.8em;color:#d9ffd0;margin-top:.25em;white-space:nowrap}
+.periodo{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.8em;color:#d5dade;margin-top:.25em;white-space:nowrap}
 .texto{font-family:Arial,Helvetica,sans-serif;font-weight:bold;line-height:1.25;margin-top:.55em;flex-shrink:0}
-.dica{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-style:italic;color:#fff27a;line-height:1.25;margin-top:.4em;flex-shrink:0}
+.dica{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-style:italic;color:#ffb26b;line-height:1.25;margin-top:.4em;flex-shrink:0}
 .extras{display:flex;flex-wrap:wrap;margin-top:auto;padding-top:.5em;flex-shrink:0}
 .chip{
-  display:flex;align-items:center;background:#fff;color:#0b3d0b;border-radius:1em;padding:.15em .6em;margin:.25em .4em 0 0;
+  display:flex;align-items:center;background:#fff;color:#202326;border-radius:1em;padding:.15em .6em;margin:.25em .4em 0 0;
   font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.85em;white-space:nowrap
 }
 .chip b{font-family:"Arial Black",Arial,sans-serif;font-size:1.15em;margin-left:.3em}
@@ -72,7 +72,7 @@ body{
 #rodape{flex-shrink:0;margin-top:1.2vmin;font-size:2.8vmin;padding:.6vmin 4vmin}
 #pontos{display:flex;margin-left:1.6vmin}
 #pontos i{display:block;width:1.8vmin;height:1.8vmin;border-radius:50%;margin:0 .5vmin;background:rgba(255,255,255,.35)}
-#pontos i.ativo{background:#ffd21f;box-shadow:0 0 1vmin #ffd21f}
+#pontos i.ativo{background:#ff9a2e;box-shadow:0 0 1vmin #ff9a2e}
 
 /* ===== Tela deitada (horizontal): cartões em coluna, centralizados ===== */
 @media (orientation:landscape){
@@ -118,7 +118,7 @@ body{
   <div id="faixa">HORÓSCOPO DO DIA</div>
   <div id="area"><div id="cartoes"><div id="msg">Carregando o horóscopo...</div></div></div>
   <div class="pilula" id="rodape">
-    <svg viewBox="0 0 24 24" fill="#ffd21f"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>
+    <svg viewBox="0 0 24 24" fill="#ff9a2e"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>
     <span id="quais">Os 12 signos</span>
     <span id="pontos"><i></i><i></i><i></i><i></i></span>
   </div>
@@ -172,7 +172,7 @@ function escolherDia(d){
 function cartao(s){
   var cor=CORES[s.cor]||'#fff';
   return '<div class="cartao"><div class="cab"><div class="medalha">'+
-    '<svg viewBox="0 0 24 24" fill="none" stroke="#0b3d0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="'+(SIMBOLO[s.id]||'')+'"/></svg>'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#202326" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="'+(SIMBOLO[s.id]||'')+'"/></svg>'+
     '</div><div><div class="nome'+(s.nome.length>=11?' l':s.nome.length>=9?' m':'')+'">'+esc(s.nome).toUpperCase()+'</div><div class="periodo">'+esc(s.periodo)+'</div></div></div>'+
     '<div class="texto">'+esc(s.texto)+'</div>'+
     '<div class="dica">'+esc(s.dica)+'</div>'+

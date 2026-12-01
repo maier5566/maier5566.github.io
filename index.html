@@ -112,16 +112,21 @@ function relogio(){
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function milhar(txt){
-  var m=String(txt).match(/^(\d{3,4})(-\d)?$/);
+  /* O site manda "9126-7" (milhar-grupo) ou só "9126" */
+  var m=String(txt).match(/^(\d{3,4})(?:-(\d{1,2}))?$/);
   if(!m) return esc(txt);
-  var dez=parseInt(m[1].slice(-2),10), g=dez===0?25:Math.ceil(dez/4);
-  return esc(txt)+'<small>'+dois(g)+' '+BICHOS[g-1]+'</small>';
+  var dez=parseInt(m[1].slice(-2),10), g=m[2]?parseInt(m[2],10):(dez===0?25:Math.ceil(dez/4));
+  if(!(g>=1&&g<=25)) return esc(m[1]);
+  return esc(m[1])+'<small>'+dois(g)+' '+BICHOS[g-1]+'</small>';
 }
 function desenhar(dados){
   var t=dados.tabelas&&(dados.tabelas[QUAL]||dados.tabelas[0]);
   if(!t){return false;}
   var v=emPe(); ultimaVert=v; ultimo=dados;
-  document.getElementById('faixa').textContent=(t.titulo||'Resultado do dia').toUpperCase();
+  var a=dados.atualizado_em||'', m=a.match(/(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);
+  var tit=t.titulo||'';
+  if(!/\d\d\/\d\d/.test(tit)&&m){tit='Resultado do dia '+m[3]+'/'+m[2]+'/'+m[1];}
+  document.getElementById('faixa').textContent=(tit||'Resultado do dia').toUpperCase();
   var h='<div class="moldura" id="tab"><table>';
   if(t.cabecalho&&t.cabecalho.length){
     h+='<tr><th class="vazio"></th>';
@@ -135,13 +140,13 @@ function desenhar(dados){
     h+='<tr>';
     for(var k=0;k<t.linhas[r].length;k++){
       var x=t.linhas[r][k];
+      if(k===0&&/^\d{1,2}$/.test(x)) x=x+'º';
       h+=(k===0&&!/^\d{3,4}/.test(x))?'<td class="pos">'+esc(x)+'</td>':'<td>'+milhar(x)+'</td>';
     }
     h+='</tr>';
   }
   h+='</table></div>';
   document.getElementById('caixa').innerHTML=h;
-  var a=dados.atualizado_em||'', m=a.match(/(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);
   document.getElementById('atu').textContent=m?m[3]+'/'+m[2]+' às '+m[4]+':'+m[5]:'—';
   relogio();
   ajustar();

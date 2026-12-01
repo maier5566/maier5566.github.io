@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - scripts/gerar_horoscopo.py
+      - scripts/frases_horoscopo.py
       - .github/workflows/horoscopo.yml
 
 permissions:

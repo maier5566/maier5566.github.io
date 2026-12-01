@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Gera o horoscopo do dia dos 12 signos e salva em dados/horoscopo.json.
 
-Os textos sao proprios (escritos para este painel), sem copiar nenhum site,
-entao nao ha problema de direitos autorais. Para cada dia, o robo sorteia
-frases diferentes para cada signo. O sorteio depende so da data, entao rodar
-o robo varias vezes no mesmo dia gera sempre o mesmo resultado.
+Os textos sao proprios (scripts/frases_horoscopo.py), sem copiar nenhum site,
+entao nao ha problema de direitos autorais. Cada dia usa as proximas frases
+de cada lista, entao uma frase so se repete depois de ~2 semanas. Depende so
+da data: rodar o robo varias vezes no mesmo dia gera sempre o mesmo resultado.
 
 Gera hoje e os proximos 2 dias: se o robo atrasar, a TV ja tem o dia seguinte.
 So usa a biblioteca padrao do Python.
@@ -13,7 +13,7 @@ import hashlib
 import json
 import os
 import random
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 try:
     from zoneinfo import ZoneInfo
@@ -39,79 +39,30 @@ SIGNOS = [
     ("peixes", "Peixes", "19/02 a 20/03"),
 ]
 
-GERAL = [
-    "O dia favorece conversas sinceras e novos acordos.",
-    "Boas notícias podem chegar de quem você menos espera.",
-    "Sua energia está em alta: aproveite para tirar planos do papel.",
-    "É um bom momento para organizar a casa e as finanças.",
-    "A intuição estará afiada hoje, confie no que sente.",
-    "Pessoas próximas vão valorizar a sua ajuda.",
-    "Um convite inesperado pode animar o seu dia.",
-    "O trabalho em equipe traz ótimos resultados hoje.",
-    "Dia de colher os frutos de um esforço antigo.",
-    "Mudanças pequenas na rotina trarão mais leveza.",
-    "Sua criatividade chama a atenção de quem está à sua volta.",
-    "Um assunto pendente finalmente se resolve.",
-    "O clima é de reencontros e boas lembranças.",
-    "Você terá facilidade para aprender algo novo.",
-    "A paciência será sua maior aliada nesta jornada.",
-    "Bom dia para cuidar de si e recarregar as energias.",
-    "Novas oportunidades surgem no trabalho.",
-    "A sorte sorri para quem tem coragem de começar.",
-    "Uma conversa franca vai esclarecer dúvidas.",
-    "O dia pede foco: termine o que começou.",
-    "A família estará no centro das atenções.",
-    "Seu bom humor vai contagiar quem estiver por perto.",
-    "Ideias guardadas há tempo ganham força agora.",
-    "É hora de acreditar mais no seu potencial.",
-    "Amizades verdadeiras se fortalecem hoje.",
-    "Você vai encontrar a solução que procurava.",
-    "O dia traz equilíbrio entre trabalho e lazer.",
-    "Um gesto de carinho fará toda a diferença.",
-    "Planejar com calma trará segurança para as decisões.",
-    "Boas energias cercam os seus projetos pessoais.",
-]
+from frases_horoscopo import AMOR, CORES, DICA, GERAL, TRABALHO
 
-AMOR = [
-    "No amor, demonstre o que sente sem medo.",
-    "No amor, o diálogo aproxima e acalma o coração.",
-    "No amor, um encontro especial pode acontecer.",
-    "No amor, pequenas surpresas renovam a relação.",
-    "No amor, a cumplicidade estará em alta.",
-    "No amor, ouça mais e julgue menos.",
-    "No amor, um olhar pode dizer mais que palavras.",
-    "No amor, aproveite bons momentos a dois.",
-    "No amor, deixe o passado para trás e siga em frente.",
-    "No amor, o carinho do dia a dia faz a diferença.",
-    "No amor, a sinceridade fortalece os laços.",
-    "No amor, alguém do seu convívio pode se aproximar.",
-    "No amor, a leveza será o melhor caminho.",
-    "No amor, planeje um programa diferente.",
-    "No amor, valorize quem está sempre ao seu lado.",
-]
+INICIO = date(2026, 1, 1)
 
-CONSELHO = [
-    "Dica: sorria mais, isso abre portas.",
-    "Dica: evite gastos por impulso.",
-    "Dica: beba bastante água e descanse bem.",
-    "Dica: anote suas ideias para não esquecer.",
-    "Dica: diga sim às novas experiências.",
-    "Dica: respire fundo antes de responder.",
-    "Dica: ligue para alguém de quem sente falta.",
-    "Dica: reserve um tempo só para você.",
-    "Dica: agradeça pelas pequenas conquistas.",
-    "Dica: mantenha o foco nas prioridades.",
-    "Dica: confie no seu próprio ritmo.",
-    "Dica: uma caminhada vai clarear a mente.",
-    "Dica: organize a agenda logo cedo.",
-    "Dica: seja gentil, a gentileza volta.",
-    "Dica: não deixe para amanhã o que pode fazer hoje.",
-]
 
-CORES = [
-    "Azul", "Verde", "Amarelo", "Branco", "Vermelho", "Laranja",
-    "Rosa", "Lilás", "Dourado", "Prata", "Turquesa", "Vinho",
-]
+def embaralhada(lista, nome):
+    """Ordem fixa (sempre a mesma) e misturada de uma lista de frases."""
+    copia = list(lista)
+    random.Random("ordem-" + nome).shuffle(copia)
+    return copia
+
+
+ORDEM = {nome: embaralhada(lista, nome) for nome, lista in
+         (("geral", GERAL), ("amor", AMOR), ("trabalho", TRABALHO), ("dica", DICA))}
+
+
+def frases_do_dia(nome, vez):
+    """As 12 frases da 'vez' (dia) numa lista que vai andando sem pular nenhuma.
+
+    Cada dia usa as 12 frases seguintes da lista; uma frase so volta
+    depois que a lista inteira foi usada.
+    """
+    lista = ORDEM[nome]
+    return [lista[(vez * len(SIGNOS) + i) % len(lista)] for i in range(len(SIGNOS))]
 
 
 def sorteador(data, extra=""):
@@ -120,11 +71,12 @@ def sorteador(data, extra=""):
 
 
 def gerar_dia(data):
+    n = (data - INICIO).days
     sorte = sorteador(data)
-    # Cada signo recebe frases diferentes dos outros no mesmo dia
-    geral = sorte.sample(GERAL, len(SIGNOS))
-    amor = sorte.sample(AMOR, len(SIGNOS)) if len(AMOR) >= len(SIGNOS) else [sorte.choice(AMOR) for _ in SIGNOS]
-    conselho = sorte.sample(CONSELHO, len(SIGNOS))
+    geral = frases_do_dia("geral", n)
+    # Dias pares falam de amor, dias impares de trabalho e dinheiro
+    segunda = frases_do_dia("amor" if n % 2 == 0 else "trabalho", n // 2)
+    dica = frases_do_dia("dica", n)
     cores = sorte.sample(CORES, len(SIGNOS))
     signos = []
     for i, (cod, nome, periodo) in enumerate(SIGNOS):
@@ -132,8 +84,8 @@ def gerar_dia(data):
             "id": cod,
             "nome": nome,
             "periodo": periodo,
-            "texto": f"{geral[i]} {amor[i]}",
-            "dica": conselho[i],
+            "texto": f"{geral[i]} {segunda[i]}",
+            "dica": dica[i],
             "numero": sorteador(data, cod).randint(1, 60),
             "cor": cores[i],
         })

@@ -121,6 +121,8 @@ function milhar(txt){
   if(!txt) return '<span class="vaz">—</span><small>aguardando</small>';
   var m=String(txt).match(/^(\d{3,4})(?:-(\d{1,2}))?$/);
   if(!m) return esc(txt);
+  /* O site usa "0000-0" para extração que ainda não saiu */
+  if(m[2]==='0'||/^0+$/.test(m[1])&&m[2]!==undefined&&parseInt(m[2],10)===0) return '<span class="vaz">—</span><small>aguardando</small>';
   var dez=parseInt(m[1].slice(-2),10), g=m[2]?parseInt(m[2],10):(dez===0?25:Math.ceil(dez/4));
   if(!(g>=1&&g<=25)) return esc(m[1]);
   return esc(m[1])+'<small>'+dois(g)+' '+BICHOS[g-1]+'</small>';

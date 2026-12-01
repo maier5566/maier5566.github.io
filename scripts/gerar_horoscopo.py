@@ -43,6 +43,18 @@ from frases_horoscopo import AMOR, CORES, DICA, GERAL, TRABALHO
 
 INICIO = date(2026, 1, 1)
 
+BICHOS = [
+    "Avestruz", "Águia", "Burro", "Borboleta", "Cachorro", "Cabra", "Carneiro",
+    "Camelo", "Cobra", "Coelho", "Cavalo", "Elefante", "Galo", "Gato", "Jacaré",
+    "Leão", "Macaco", "Porco", "Pavão", "Peru", "Touro", "Tigre", "Urso",
+    "Veado", "Vaca",
+]
+
+
+def dezenas(grupo):
+    """Grupo 1 = 01-02-03-04 ... grupo 25 = 97-98-99-00."""
+    return [f"{(grupo - 1) * 4 + k:02d}"[-2:] if (grupo - 1) * 4 + k < 100 else "00" for k in range(1, 5)]
+
 
 def embaralhada(lista, nome):
     """Ordem fixa (sempre a mesma) e misturada de uma lista de frases."""
@@ -78,6 +90,8 @@ def gerar_dia(data):
     segunda = frases_do_dia("amor" if n % 2 == 0 else "trabalho", n // 2)
     dica = frases_do_dia("dica", n)
     cores = sorte.sample(CORES, len(SIGNOS))
+    # Bicho do dia: cada signo recebe um bicho diferente
+    grupos = sorte.sample(range(1, 26), len(SIGNOS))
     signos = []
     for i, (cod, nome, periodo) in enumerate(SIGNOS):
         signos.append({
@@ -88,6 +102,7 @@ def gerar_dia(data):
             "dica": dica[i],
             "numero": sorteador(data, cod).randint(1, 60),
             "cor": cores[i],
+            "bicho": {"grupo": grupos[i], "nome": BICHOS[grupos[i] - 1], "dezenas": dezenas(grupos[i])},
         })
     return {"data": data.isoformat(), "signos": signos}
 

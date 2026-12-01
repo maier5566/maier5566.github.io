@@ -50,6 +50,8 @@ th{background:linear-gradient(#0f6a12,#064508);color:#fff;padding:.15em .4em;fon
 th.vazio{border:0}
 td{background:#fff;color:#111;text-align:center;padding:.04em .3em;border-left:1px solid #d6d6d6;border-top:1px solid #d6d6d6;white-space:nowrap}
 td small{display:block;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.4em;color:#222;line-height:1.05}
+td .vaz{color:#c9c9c9}
+td small{min-width:5em}
 td.pos{background:linear-gradient(90deg,#0a5a0c,#06400a);border-top:1px solid #0e7a12;border-left:0;
   color:#ffd21f;font-style:italic;font-size:1.05em;text-shadow:0 .06em 0 #7a5200,0 0 .15em rgba(0,0,0,.6);padding:0 .2em}
 #msg{font-family:Arial,sans-serif;font-weight:bold;font-size:4vmin;text-align:center}
@@ -116,6 +118,7 @@ function relogio(){
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function milhar(txt){
   /* O site manda "9126-7" (milhar-grupo) ou só "9126" */
+  if(!txt) return '<span class="vaz">—</span><small>aguardando</small>';
   var m=String(txt).match(/^(\d{3,4})(?:-(\d{1,2}))?$/);
   if(!m) return esc(txt);
   var dez=parseInt(m[1].slice(-2),10), g=m[2]?parseInt(m[2],10):(dez===0?25:Math.ceil(dez/4));

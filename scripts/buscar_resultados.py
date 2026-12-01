@@ -32,7 +32,7 @@ def embutir(dados):
         with open(PAGINA, "w", encoding="utf-8") as f:
             f.write(novo)
 MAX_TABELAS = 6
-NUMERO = re.compile(r"^\d{3,4}(-\d)?$")
+NUMERO = re.compile(r"^\d{3,4}(-\d{1,2})?$")
 
 
 class LeitorTabelas(HTMLParser):
@@ -92,10 +92,17 @@ class LeitorTabelas(HTMLParser):
                 self.ultimo_texto = texto[:120]
 
 
+POSICAO = re.compile(r"^\d{1,2}\s*[º°o]?$")
+
+
 def e_tabela_de_resultado(linhas):
-    """Tabela de resultado = pelo menos 3 linhas com numeros de 3/4 digitos (milhar/centena)."""
-    com_numero = sum(1 for l in linhas if sum(1 for c in l if NUMERO.match(c)) >= 1)
-    return com_numero >= 3
+    """Tabela do dia = linhas comecando com a posicao (1, 2, ... 7) e pelo menos
+    3 linhas com numeros de 3/4 digitos. Assim a tabela de "arquivo" (que comeca
+    com datas) nao entra no lugar do resultado do dia, nem num domingo nem de manha
+    cedo, quando ainda nao saiu nenhuma extracao."""
+    com_numero = [l for l in linhas if l and POSICAO.match(l[0])
+                  and any(NUMERO.match(c) for c in l[1:])]
+    return len(com_numero) >= 3
 
 
 def baixar():

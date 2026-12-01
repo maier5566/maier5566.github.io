@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="background:#0b4d0b">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0b4d0b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horóscopo do Dia</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  color:#fff;font-family:"Arial Black",Arial,Helvetica,sans-serif;font-weight:900;overflow:hidden;position:relative;
+  background:#0b4d0b;
+  background:radial-gradient(ellipse at 50% 30%,#46c43a 0%,#1f8f1f 30%,#0c5a0c 65%,#063006 100%);
+}
+.brilho{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.b1{width:150vw;height:90vh;left:-25vw;top:-70vh;border-bottom:.9vmin solid #ffd23a;box-shadow:0 1.5vmin 3vmin -1vmin rgba(255,210,58,.55);transform:rotate(-6deg)}
+.b2{width:130vw;height:80vh;left:-10vw;bottom:-66vh;border-top:.9vmin solid #ffd23a;box-shadow:0 -1.5vmin 3vmin -1vmin rgba(255,210,58,.55);transform:rotate(-8deg)}
+.b3{width:120vw;height:120vh;left:-116vw;top:-10vh;border-right:.7vmin solid rgba(255,220,90,.85);box-shadow:1vmin 0 3vmin -1vmin rgba(255,210,58,.5)}
+.b4{width:120vw;height:120vh;right:-116vw;top:-5vh;border-left:.7vmin solid rgba(255,220,90,.85);box-shadow:-1vmin 0 3vmin -1vmin rgba(255,210,58,.5)}
+.estrela{position:absolute;z-index:0;color:#fff7c0;opacity:.55;font-family:Arial,sans-serif;pointer-events:none}
+
+#tela{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;padding:1vmin 2vmin 1.2vmin}
+#topo{width:100%;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+#logo{height:15vmin;width:15vmin;filter:drop-shadow(0 0 1.6vmin rgba(255,170,0,.7))}
+.pilula{
+  display:flex;align-items:center;border-radius:6vmin;padding:.8vmin 2.6vmin;
+  background:linear-gradient(#0f6a12,#054008);border:.45vmin solid #ffd23a;
+  box-shadow:0 0 1.6vmin rgba(255,210,58,.6),inset 0 .4vmin .8vmin rgba(255,255,255,.15);
+  font-family:Arial,Helvetica,sans-serif;font-weight:bold;white-space:nowrap
+}
+.pilula svg{width:4.2vmin;height:4.2vmin;margin-right:1.5vmin;flex-shrink:0}
+#data{font-size:2.9vmin;min-width:30vw}
+#hora{font-size:4.6vmin;font-family:"Arial Black",Arial,sans-serif;font-weight:900;min-width:22vw;justify-content:center}
+#faixa{
+  flex-shrink:0;margin:.8vmin 0 1.2vmin;padding:.4vmin 5vmin;border-radius:5vmin;
+  background:linear-gradient(#fff27a,#ffd21f 45%,#e8a800);
+  border:.35vmin solid #fff6b0;box-shadow:0 .5vmin 1.5vmin rgba(0,0,0,.4),0 0 2vmin rgba(255,215,60,.6);
+  color:#0b3d0b;font-style:italic;font-size:3.6vmin;text-align:center;white-space:nowrap
+}
+/* Cartões dos signos */
+#area{flex:1;min-height:0;width:100%;position:relative}
+#cartoes{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;opacity:1;transition:opacity .6s}
+#cartoes.some{opacity:0}
+.cartao{
+  flex:1;min-width:0;margin:0 1vmin;display:flex;flex-direction:column;overflow:hidden;
+  border:.5vmin solid #ffd23a;border-radius:2.2vmin;padding:1.6vmin 2vmin;
+  background:linear-gradient(#0c6410,#053d08);
+  box-shadow:0 0 2.2vmin rgba(255,210,58,.7),0 1vmin 2vmin rgba(0,0,0,.45)
+}
+.cab{display:flex;align-items:center;flex-shrink:0}
+.medalha{
+  width:3.1em;height:3.1em;flex-shrink:0;border-radius:50%;margin-right:.5em;
+  background:radial-gradient(circle at 35% 30%,#fff7b0,#ffd21f 45%,#c98a00);
+  border:.12em solid #fff3a0;box-shadow:0 0 .5em rgba(255,210,58,.8);display:flex;align-items:center;justify-content:center
+}
+.medalha svg{width:2em;height:2em}
+.nome{color:#ffd21f;font-style:italic;font-size:1.75em;line-height:1;text-shadow:0 .06em 0 #7a5200,0 0 .2em rgba(0,0,0,.6);white-space:nowrap}
+.nome.m{font-size:1.5em}.nome.l{font-size:1.3em}
+.periodo{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.8em;color:#d9ffd0;margin-top:.25em;white-space:nowrap}
+.texto{font-family:Arial,Helvetica,sans-serif;font-weight:bold;line-height:1.25;margin-top:.55em;flex-shrink:0}
+.dica{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-style:italic;color:#fff27a;line-height:1.25;margin-top:.4em;flex-shrink:0}
+.extras{display:flex;flex-wrap:wrap;margin-top:auto;padding-top:.5em;flex-shrink:0}
+.chip{
+  display:flex;align-items:center;background:#fff;color:#0b3d0b;border-radius:1em;padding:.15em .6em;margin:.25em .4em 0 0;
+  font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.85em;white-space:nowrap
+}
+.chip b{font-family:"Arial Black",Arial,sans-serif;font-size:1.15em;margin-left:.3em}
+.bola{width:.9em;height:.9em;border-radius:50%;margin-right:.35em;border:.08em solid rgba(0,0,0,.35)}
+#msg{font-family:Arial,sans-serif;font-weight:bold;font-size:4vmin;text-align:center;width:100%;padding-top:15vh}
+/* Rodapé */
+#rodape{flex-shrink:0;margin-top:1.2vmin;font-size:2.8vmin;padding:.6vmin 4vmin}
+#pontos{display:flex;margin-left:1.6vmin}
+#pontos i{display:block;width:1.8vmin;height:1.8vmin;border-radius:50%;margin:0 .5vmin;background:rgba(255,255,255,.35)}
+#pontos i.ativo{background:#ffd21f;box-shadow:0 0 1vmin #ffd21f}
+
+/* ===== Tela deitada (horizontal): cartões em coluna, centralizados ===== */
+@media (orientation:landscape){
+  .cab{flex-direction:column;text-align:center}
+  .medalha{margin:0 0 .3em}
+  .texto,.dica{text-align:center}
+  .extras{justify-content:center}
+  .chip{margin:.25em .2em 0}
+}
+/* ===== Tela em pé (vertical) ===== */
+@media (orientation:portrait){
+  #tela{padding:1.5vmin 1.5vmin 2vmin}
+  #topo{flex-wrap:wrap}
+  #logo{order:-1;height:13vh;width:100%;object-fit:contain;margin:0 0 1vh}
+  #data{font-size:3.4vmin;min-width:0;width:50vw;white-space:normal;padding:1vmin 2.5vmin;line-height:1.15}
+  #hora{font-size:7vmin;min-width:0;width:42vw;align-self:stretch}
+  #faixa{font-size:5vmin;padding:.6vmin 4vmin;margin:1.2vh 0}
+  #cartoes{flex-direction:column}
+  .cartao{margin:0 0 1.4vmin}
+  .cartao:last-child{margin-bottom:0}
+  #rodape{font-size:3.6vmin;padding:.8vmin 5vmin}
+}
+</style>
+</head>
+<body>
+<div class="brilho b1"></div><div class="brilho b2"></div><div class="brilho b3"></div><div class="brilho b4"></div>
+<div class="estrela" style="left:4%;top:24%;font-size:3vmin">&#10022;</div>
+<div class="estrela" style="right:5%;top:30%;font-size:2.4vmin">&#10022;</div>
+<div class="estrela" style="left:8%;bottom:9%;font-size:2vmin">&#10022;</div>
+<div class="estrela" style="right:9%;bottom:6%;font-size:3vmin">&#10022;</div>
+<div id="tela">
+  <div id="topo">
+    <div class="pilula" id="data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2M15 17.5h2" stroke-width="2.2"/></svg>
+      <span id="dtxt">&nbsp;</span>
+    </div>
+    <img id="logo" src="../logo.png" alt="Divulga Mix">
+    <div class="pilula" id="hora">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.8 2.6"/></svg>
+      <span id="htxt">--:--</span>
+    </div>
+  </div>
+  <div id="faixa">HORÓSCOPO DO DIA</div>
+  <div id="area"><div id="cartoes"><div id="msg">Carregando o horóscopo...</div></div></div>
+  <div class="pilula" id="rodape">
+    <svg viewBox="0 0 24 24" fill="#ffd21f"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>
+    <span id="quais">Os 12 signos</span>
+    <span id="pontos"><i></i><i></i><i></i><i></i></span>
+  </div>
+</div>
+<script>
+/* Escrito em JavaScript antigo (ES5) para funcionar em qualquer TV Box. */
+var DIAS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+/* Desenho de cada signo (traço simples, sem imagem e sem fonte especial) */
+var SIMBOLO={
+  aries:'M12 21V9M12 9C12 4.5 9.5 3 7.3 3 4.8 3 3 5 3 7.5S4.8 11 6.3 11M12 9c0-4.5 2.5-6 4.7-6 2.5 0 4.3 2 4.3 4.5S19.2 11 17.7 11',
+  touro:'M3 3.5c1.2 4 4.5 6.2 9 6.2s7.8-2.2 9-6.2M18 15.5a6 6 0 1 1-12 0 6 6 0 0 1 12 0z',
+  gemeos:'M4 3.5c5 2 11 2 16 0M4 20.5c5-2 11-2 16 0M8.5 4.6v14.8M15.5 4.6v14.8',
+  cancer:'M10 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM4 9c0-3.5 3.5-6 8-6 3.6 0 6.8 1.3 9 3.5M20 15a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 15c0 3.5-3.5 6-8 6-3.6 0-6.8-1.3-9-3.5',
+  leao:'M10 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM10 16C10 12 8 10 8 7a4 4 0 0 1 8 0c0 3.3-2.5 5.5-2.5 9.5 0 2.4 1.5 4.5 3.5 4.5 1.6 0 3-1.1 3-2.7',
+  virgem:'M2.5 4.5c1.6 0 2.5 1 2.5 3V19M5 8.5C5 6 6 4.5 7.5 4.5S10 6 10 8.5V19M10 8.5C10 6 11 4.5 12.5 4.5S15 6 15 8.5V16c0 2.5 1 4 3 4M15 12.5c.5-2 1.7-3 3.2-3 1.6 0 2.8 1.1 2.8 3 0 4-3 7-7.5 9',
+  libra:'M3 20h18M3 15.5h5.3a5.2 5.2 0 1 1 7.4 0H21',
+  escorpiao:'M2.5 4.5c1.6 0 2.5 1 2.5 3V19M5 8.5C5 6 6 4.5 7.5 4.5S10 6 10 8.5V19M10 8.5C10 6 11 4.5 12.5 4.5S15 6 15 8.5V17c0 2 1.2 3 3 3h3M18.5 17.5 21 20l-2.5 2.5',
+  sagitario:'M4 20 20 4M11.5 4H20v8.5M6.5 10.5l7 7',
+  capricornio:'M2.5 5c1.7 0 2.7 1.3 3.2 3.2L8.5 20M6.2 10.3C7.3 6.4 8.7 4.5 10.6 4.5c2 0 3.2 1.8 3.2 4.6v6.6c0 2.9 1.6 4.8 3.6 4.8a3 3 0 0 0 0-6c-1.9 0-3.2 1.7-4.6 5.5',
+  aquario:'M3 10.5l3-3 3 3 3-3 3 3 3-3 3 3M3 17l3-3 3 3 3-3 3 3 3-3 3 3',
+  peixes:'M5 3c4 5 4 13 0 18M19 3c-4 5-4 13 0 18M5.5 12h13'
+};
+var CORES={'Azul':'#1e64ff','Verde':'#1faa3a','Amarelo':'#ffd21f','Branco':'#ffffff','Vermelho':'#e02020','Laranja':'#ff8a00',
+  'Rosa':'#ff6fb5','Lilás':'#b07cff','Dourado':'#d4a017','Prata':'#c0c0c0','Turquesa':'#20c9c0','Vinho':'#7b1530'};
+/* Quantos segundos cada grupo de 3 signos fica na tela: ?s=15 (padrão) */
+var SEG=parseInt((location.search.match(/[?&]s=(\d+)/)||[0,15])[1],10)||15;
+var POR_TELA=3;
+var dia=null, pagina=0, ultimaVert=null, hojeDesenhado='';
+
+function dois(n){return (n<10?'0':'')+n;}
+function emPe(){return window.innerHeight>window.innerWidth;}
+function hojeISO(){var d=new Date();return d.getFullYear()+'-'+dois(d.getMonth()+1)+'-'+dois(d.getDate());}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function relogio(){
+  var d=new Date(), v=emPe();
+  document.getElementById('dtxt').innerHTML=DIAS[d.getDay()]+','+(v?'<br>':' ')+d.getDate()+' de '+MESES[d.getMonth()]+(v?'<br>':' ')+'de '+d.getFullYear();
+  document.getElementById('htxt').textContent=dois(d.getHours())+':'+dois(d.getMinutes());
+  /* Virou o dia: troca para o horóscopo de hoje */
+  if(dados&&hojeDesenhado&&hojeDesenhado!==hojeISO()){escolherDia(dados);mostrar();}
+}
+var dados=null;
+/* Escolhe o dia de hoje (pelo relógio da TV); se não tiver, o mais recente que já passou */
+function escolherDia(d){
+  if(!d||!d.dias||!d.dias.length) return false;
+  var h=hojeISO(), achou=null;
+  for(var i=0;i<d.dias.length;i++){if(d.dias[i].data<=h) achou=d.dias[i];}
+  dia=achou||d.dias[0]; dados=d; hojeDesenhado=h;
+  return !!(dia.signos&&dia.signos.length);
+}
+function cartao(s){
+  var cor=CORES[s.cor]||'#fff';
+  return '<div class="cartao"><div class="cab"><div class="medalha">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#0b3d0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="'+(SIMBOLO[s.id]||'')+'"/></svg>'+
+    '</div><div><div class="nome'+(s.nome.length>=11?' l':s.nome.length>=9?' m':'')+'">'+esc(s.nome).toUpperCase()+'</div><div class="periodo">'+esc(s.periodo)+'</div></div></div>'+
+    '<div class="texto">'+esc(s.texto)+'</div>'+
+    '<div class="dica">'+esc(s.dica)+'</div>'+
+    '<div class="extras"><div class="chip">Nº da sorte<b>'+esc(s.numero)+'</b></div>'+
+    '<div class="chip"><span class="bola" style="background:'+cor+'"></span>Cor: '+esc(s.cor)+'</div></div></div>';
+}
+function mostrar(){
+  if(!dia) return;
+  var lista=dia.signos, total=Math.ceil(lista.length/POR_TELA);
+  pagina=pagina%total;
+  var h='', grupo=lista.slice(pagina*POR_TELA,pagina*POR_TELA+POR_TELA);
+  for(var i=0;i<grupo.length;i++) h+=cartao(grupo[i]);
+  var c=document.getElementById('cartoes');
+  c.innerHTML=h;
+  var m=dia.data.match(/(\d{4})-(\d\d)-(\d\d)/);
+  document.getElementById('faixa').textContent='HORÓSCOPO DO DIA'+(m?' · '+m[3]+'/'+m[2]:'');
+  document.getElementById('quais').textContent=grupo[0].nome+' a '+grupo[grupo.length-1].nome;
+  var p=document.getElementById('pontos'), ps='';
+  for(var k=0;k<total;k++) ps+='<i'+(k===pagina?' class="ativo"':'')+'></i>';
+  p.innerHTML=ps;
+  ultimaVert=emPe();
+  relogio();
+  ajustar();
+}
+/* Aumenta a letra o máximo possível sem o texto passar do cartão */
+function ajustar(){
+  var c=document.getElementById('cartoes'), area=document.getElementById('area');
+  var cs=c.getElementsByClassName('cartao');
+  if(!cs.length) return;
+  var tam=Math.round(Math.min(area.clientWidth,area.clientHeight)/(emPe()?9:7));
+  function estoura(){
+    for(var i=0;i<cs.length;i++){if(cs[i].scrollHeight>cs[i].clientHeight+1||cs[i].scrollWidth>cs[i].clientWidth+1) return true;}
+    return false;
+  }
+  c.style.fontSize=tam+'px';
+  while(tam>8&&estoura()){tam-=1;c.style.fontSize=tam+'px';}
+}
+/* Troca para os próximos 3 signos com um efeito suave */
+function proxima(){
+  if(!dia) return;
+  var c=document.getElementById('cartoes');
+  c.className='some';
+  setTimeout(function(){pagina++;mostrar();c.className='';},600);
+}
+function girou(){if(dia&&emPe()!==ultimaVert){mostrar();}else{relogio();ajustar();}}
+function guardado(){
+  try{var s=localStorage.getItem('horoscopo_ultimo');return s?JSON.parse(s):null;}catch(e){return null;}
+}
+function carregar(){
+  var x=new XMLHttpRequest();
+  x.open('GET','../dados/horoscopo.json?v='+Date.now(),true);
+  x.timeout=20000;
+  x.onload=function(){
+    var d=null;
+    try{d=JSON.parse(x.responseText);}catch(e){}
+    if(x.status===200&&escolherDia(d)){
+      try{localStorage.setItem('horoscopo_ultimo',x.responseText);}catch(e){}
+      mostrar();
+    }else{reserva();}
+  };
+  x.onerror=x.ontimeout=reserva;
+  x.send();
+}
+/* Se a busca falhar, usa o último horóscopo que esta TV já recebeu */
+function reserva(){
+  if(dia) return;
+  var d=guardado();
+  if(escolherDia(d)){mostrar();}
+  else{document.getElementById('msg').innerHTML='Horóscopo indisponível no momento.<br>Tentando de novo em instantes...';}
+}
+window.onresize=girou;
+window.addEventListener('orientationchange',function(){setTimeout(girou,300);});
+/* Começa no grupo certo pelo relógio: mesmo que o player recarregue a página,
+   os 12 signos continuam aparecendo em rodízio */
+pagina=Math.floor(Date.now()/(SEG*1000))%4;
+relogio();
+setInterval(relogio,15000);
+(function(){var d=guardado();if(escolherDia(d)){try{mostrar();}catch(e){}}})();
+carregar();
+setInterval(carregar,30*60*1000);
+setInterval(proxima,SEG*1000);
+</script>
+</body>
+</html>

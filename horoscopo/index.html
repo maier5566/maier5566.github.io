@@ -66,6 +66,7 @@ body{
   font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.85em;white-space:nowrap
 }
 .chip b{font-family:"Arial Black",Arial,sans-serif;font-size:1.15em;margin-left:.3em}
+.chip.bicho{background:#ff8a1f;color:#1b1d20}
 .bola{width:.9em;height:.9em;border-radius:50%;margin-right:.35em;border:.08em solid rgba(0,0,0,.35)}
 #msg{font-family:Arial,sans-serif;font-weight:bold;font-size:4vmin;text-align:center;width:100%;padding-top:15vh}
 /* Rodapé */
@@ -177,7 +178,9 @@ function cartao(s){
     '<div class="texto">'+esc(s.texto)+'</div>'+
     '<div class="dica">'+esc(s.dica)+'</div>'+
     '<div class="extras"><div class="chip">Nº da sorte<b>'+esc(s.numero)+'</b></div>'+
-    '<div class="chip"><span class="bola" style="background:'+cor+'"></span>Cor: '+esc(s.cor)+'</div></div></div>';
+    '<div class="chip"><span class="bola" style="background:'+cor+'"></span>Cor: '+esc(s.cor)+'</div>'+
+    (s.bicho?'<div class="chip bicho">Bicho: '+esc(s.bicho.nome)+'<b>'+esc(s.bicho.dezenas.join('-'))+'</b></div>':'')+
+    '</div></div>';
 }
 function mostrar(){
   if(!dia) return;

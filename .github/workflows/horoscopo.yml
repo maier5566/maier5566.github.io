@@ -1,0 +1,47 @@
+name: Gerar horoscopo do dia
+
+on:
+  schedule:
+    - cron: "5 3 * * *"    # 00:05 em Brasilia
+    - cron: "5 9 * * *"    # 06:05 em Brasilia (reforco, caso o GitHub atrase)
+  workflow_dispatch:        # botao "Run workflow" para rodar na hora
+  push:
+    branches: [main]
+    paths:
+      - scripts/gerar_horoscopo.py
+      - scripts/frases_horoscopo.py
+      - .github/workflows/horoscopo.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: horoscopo
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar horoscopo
+        run: python scripts/gerar_horoscopo.py
+
+      - name: Salvar no repositorio (so se mudou)
+        run: |
+          git add dados/horoscopo.json
+          if git diff --cached --quiet; then
+            echo "Sem novidades."
+            exit 0
+          fi
+          git config user.name "robo-horoscopo"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza horoscopo"
+          git pull --rebase
+          git push

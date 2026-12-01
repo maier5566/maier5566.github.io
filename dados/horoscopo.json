@@ -1,0 +1,344 @@
+{
+ "atualizado_em": "2026-12-01T04:54-03:00",
+ "dias": [
+  {
+   "data": "2026-12-01",
+   "signos": [
+    {
+     "id": "aries",
+     "nome": "Áries",
+     "periodo": "21/03 a 19/04",
+     "texto": "Um gesto de carinho fará toda a diferença. No amor, os sentimentos ficam mais claros.",
+     "dica": "Dica: reserve um tempo só para você.",
+     "numero": 46,
+     "cor": "Branco"
+    },
+    {
+     "id": "touro",
+     "nome": "Touro",
+     "periodo": "20/04 a 20/05",
+     "texto": "Boas companhias deixam o dia mais leve. No amor, seja você mesmo, sem máscaras.",
+     "dica": "Dica: resolva primeiro o mais difícil.",
+     "numero": 40,
+     "cor": "Vermelho"
+    },
+    {
+     "id": "gemeos",
+     "nome": "Gêmeos",
+     "periodo": "21/05 a 20/06",
+     "texto": "Hoje é bom para começar um novo hábito. No amor, alguém do seu convívio pode se aproximar.",
+     "dica": "Dica: evite falar mal de quem não está presente.",
+     "numero": 42,
+     "cor": "Prata"
+    },
+    {
+     "id": "cancer",
+     "nome": "Câncer",
+     "periodo": "21/06 a 22/07",
+     "texto": "Hoje o dia pede mais ação e menos espera. No amor, não tenha pressa: tudo no seu tempo.",
+     "dica": "Dica: ouça uma música que você ama.",
+     "numero": 42,
+     "cor": "Vinho"
+    },
+    {
+     "id": "leao",
+     "nome": "Leão",
+     "periodo": "23/07 a 22/08",
+     "texto": "Ideias guardadas há tempo ganham força agora. No amor, deixe o ciúme de lado.",
+     "dica": "Dica: cuide bem de quem cuida de você.",
+     "numero": 31,
+     "cor": "Turquesa"
+    },
+    {
+     "id": "virgem",
+     "nome": "Virgem",
+     "periodo": "23/08 a 22/09",
+     "texto": "Momento de olhar para frente com confiança. No amor, seu charme estará irresistível.",
+     "dica": "Dica: mantenha o foco nas prioridades.",
+     "numero": 21,
+     "cor": "Amarelo"
+    },
+    {
+     "id": "libra",
+     "nome": "Libra",
+     "periodo": "23/09 a 22/10",
+     "texto": "O dia favorece conversas sinceras e novos acordos. No amor, o carinho do dia a dia faz a diferença.",
+     "dica": "Dica: saia um pouco ao ar livre.",
+     "numero": 18,
+     "cor": "Lilás"
+    },
+    {
+     "id": "escorpiao",
+     "nome": "Escorpião",
+     "periodo": "23/10 a 21/11",
+     "texto": "O dia é favorável para resolver papéis e documentos. No amor, faça planos juntos para o futuro.",
+     "dica": "Dica: planeje o próximo fim de semana.",
+     "numero": 22,
+     "cor": "Rosa"
+    },
+    {
+     "id": "sagitario",
+     "nome": "Sagitário",
+     "periodo": "22/11 a 21/12",
+     "texto": "A intuição estará afiada hoje, confie no que sente. No amor, uma lembrança boa aproxima o casal.",
+     "dica": "Dica: leia algumas páginas de um bom livro.",
+     "numero": 11,
+     "cor": "Verde"
+    },
+    {
+     "id": "capricornio",
+     "nome": "Capricórnio",
+     "periodo": "22/12 a 19/01",
+     "texto": "Novas oportunidades começam a aparecer. No amor, planeje um programa diferente.",
+     "dica": "Dica: deixe o celular de lado no jantar.",
+     "numero": 24,
+     "cor": "Dourado"
+    },
+    {
+     "id": "aquario",
+     "nome": "Aquário",
+     "periodo": "20/01 a 18/02",
+     "texto": "Hoje é dia de sair da zona de conforto. No amor, a confiança é o ponto forte do dia.",
+     "dica": "Dica: respire fundo antes de responder.",
+     "numero": 16,
+     "cor": "Laranja"
+    },
+    {
+     "id": "peixes",
+     "nome": "Peixes",
+     "periodo": "19/02 a 20/03",
+     "texto": "Um contato antigo pode reaparecer. No amor, o companheirismo será destaque.",
+     "dica": "Dica: termine o dia com uma boa conversa.",
+     "numero": 20,
+     "cor": "Azul"
+    }
+   ]
+  },
+  {
+   "data": "2026-12-02",
+   "signos": [
+    {
+     "id": "aries",
+     "nome": "Áries",
+     "periodo": "21/03 a 19/04",
+     "texto": "Boas energias cercam os seus projetos pessoais. No trabalho, aposte em soluções simples.",
+     "dica": "Dica: planeje o cardápio da semana.",
+     "numero": 19,
+     "cor": "Branco"
+    },
+    {
+     "id": "touro",
+     "nome": "Touro",
+     "periodo": "20/04 a 20/05",
+     "texto": "Bom momento para retomar um projeto parado. Nas finanças, evite assumir novas dívidas.",
+     "dica": "Dica: faça uma surpresa para alguém.",
+     "numero": 44,
+     "cor": "Lilás"
+    },
+    {
+     "id": "gemeos",
+     "nome": "Gêmeos",
+     "periodo": "21/05 a 20/06",
+     "texto": "Seu bom humor vai contagiar quem estiver por perto. No trabalho, evite fofocas e foque no seu.",
+     "dica": "Dica: comece algo novo hoje.",
+     "numero": 29,
+     "cor": "Prata"
+    },
+    {
+     "id": "cancer",
+     "nome": "Câncer",
+     "periodo": "21/06 a 22/07",
+     "texto": "A rotina fica mais leve com um pouco de música. No trabalho, o dia é ótimo para planejar.",
+     "dica": "Dica: aprenda com os erros e siga em frente.",
+     "numero": 44,
+     "cor": "Laranja"
+    },
+    {
+     "id": "leao",
+     "nome": "Leão",
+     "periodo": "23/07 a 22/08",
+     "texto": "Sua generosidade será recompensada. No trabalho, celebre as pequenas vitórias.",
+     "dica": "Dica: não compare a sua vida com a dos outros.",
+     "numero": 15,
+     "cor": "Vermelho"
+    },
+    {
+     "id": "virgem",
+     "nome": "Virgem",
+     "periodo": "23/08 a 22/09",
+     "texto": "Novas pessoas trazem novos ares. No trabalho, a comunicação estará fluindo.",
+     "dica": "Dica: diminua o ritmo e aproveite o momento.",
+     "numero": 54,
+     "cor": "Dourado"
+    },
+    {
+     "id": "libra",
+     "nome": "Libra",
+     "periodo": "23/09 a 22/10",
+     "texto": "Boas notícias podem chegar de quem você menos espera. Nas finanças, o dia favorece negociar dívidas.",
+     "dica": "Dica: separe um tempo para a família.",
+     "numero": 10,
+     "cor": "Vinho"
+    },
+    {
+     "id": "escorpiao",
+     "nome": "Escorpião",
+     "periodo": "23/10 a 21/11",
+     "texto": "Dia de ouvir mais e falar menos. No trabalho, um projeto ganha força.",
+     "dica": "Dica: aproveite os pequenos prazeres.",
+     "numero": 46,
+     "cor": "Azul"
+    },
+    {
+     "id": "sagitario",
+     "nome": "Sagitário",
+     "periodo": "22/11 a 21/12",
+     "texto": "O dia traz estabilidade e segurança. No trabalho, atenção aos prazos.",
+     "dica": "Dica: converse olhando nos olhos.",
+     "numero": 50,
+     "cor": "Verde"
+    },
+    {
+     "id": "capricornio",
+     "nome": "Capricórnio",
+     "periodo": "22/12 a 19/01",
+     "texto": "A semana ganha um novo ritmo a partir de hoje. No trabalho, seja paciente com os colegas.",
+     "dica": "Dica: anote seus sonhos e metas.",
+     "numero": 45,
+     "cor": "Rosa"
+    },
+    {
+     "id": "aquario",
+     "nome": "Aquário",
+     "periodo": "20/01 a 18/02",
+     "texto": "Você vai se sentir valorizado hoje. Nas finanças, a paciência trará bons resultados.",
+     "dica": "Dica: anote um compromisso importante.",
+     "numero": 30,
+     "cor": "Turquesa"
+    },
+    {
+     "id": "peixes",
+     "nome": "Peixes",
+     "periodo": "19/02 a 20/03",
+     "texto": "O dia traz equilíbrio entre obrigações e lazer. Nas finanças, compras por impulso devem ser evitadas.",
+     "dica": "Dica: evite excesso de doces hoje.",
+     "numero": 33,
+     "cor": "Amarelo"
+    }
+   ]
+  },
+  {
+   "data": "2026-12-03",
+   "signos": [
+    {
+     "id": "aries",
+     "nome": "Áries",
+     "periodo": "21/03 a 19/04",
+     "texto": "O dia é de renovação e esperança. No amor, a sinceridade vai encantar.",
+     "dica": "Dica: faça um carinho em um bichinho.",
+     "numero": 13,
+     "cor": "Turquesa"
+    },
+    {
+     "id": "touro",
+     "nome": "Touro",
+     "periodo": "20/04 a 20/05",
+     "texto": "A curiosidade vai te levar a boas descobertas. No amor, uma mensagem carinhosa vai alegrar alguém.",
+     "dica": "Dica: ligue para alguém de quem sente falta.",
+     "numero": 51,
+     "cor": "Prata"
+    },
+    {
+     "id": "gemeos",
+     "nome": "Gêmeos",
+     "periodo": "21/05 a 20/06",
+     "texto": "Uma pequena vitória vai encher você de orgulho. No amor, cuide de quem cuida de você.",
+     "dica": "Dica: dê risada sem medo.",
+     "numero": 31,
+     "cor": "Branco"
+    },
+    {
+     "id": "cancer",
+     "nome": "Câncer",
+     "periodo": "21/06 a 22/07",
+     "texto": "O astral favorece encontros e confraternizações. No amor, a delicadeza fará toda a diferença.",
+     "dica": "Dica: evite gastos por impulso.",
+     "numero": 49,
+     "cor": "Lilás"
+    },
+    {
+     "id": "leao",
+     "nome": "Leão",
+     "periodo": "23/07 a 22/08",
+     "texto": "Seu jeito sincero vai conquistar simpatia. No amor, olhe com mais carinho para os detalhes.",
+     "dica": "Dica: confie mais em você.",
+     "numero": 35,
+     "cor": "Amarelo"
+    },
+    {
+     "id": "virgem",
+     "nome": "Virgem",
+     "periodo": "23/08 a 22/09",
+     "texto": "Uma surpresa agradável pode mudar o seu humor. No amor, faça uma surpresa simples e sincera.",
+     "dica": "Dica: organize as fotos do celular.",
+     "numero": 34,
+     "cor": "Verde"
+    },
+    {
+     "id": "libra",
+     "nome": "Libra",
+     "periodo": "23/09 a 22/10",
+     "texto": "Uma surpresa boa pode chegar à sua porta. No amor, a cumplicidade estará em alta.",
+     "dica": "Dica: organize a agenda logo cedo.",
+     "numero": 4,
+     "cor": "Vinho"
+    },
+    {
+     "id": "escorpiao",
+     "nome": "Escorpião",
+     "periodo": "23/10 a 21/11",
+     "texto": "Você vai se surpreender com a própria força. No amor, a leveza será o melhor caminho.",
+     "dica": "Dica: aproveite o pôr do sol.",
+     "numero": 21,
+     "cor": "Laranja"
+    },
+    {
+     "id": "sagitario",
+     "nome": "Sagitário",
+     "periodo": "22/11 a 21/12",
+     "texto": "Planejar com calma trará segurança para as decisões. No amor, a calma traz segurança à relação.",
+     "dica": "Dica: tome um banho relaxante à noite.",
+     "numero": 7,
+     "cor": "Azul"
+    },
+    {
+     "id": "capricornio",
+     "nome": "Capricórnio",
+     "periodo": "22/12 a 19/01",
+     "texto": "Sua alegria vai abrir portas. No amor, a química estará em alta.",
+     "dica": "Dica: use mais a criatividade.",
+     "numero": 31,
+     "cor": "Vermelho"
+    },
+    {
+     "id": "aquario",
+     "nome": "Aquário",
+     "periodo": "20/01 a 18/02",
+     "texto": "Sua sensibilidade estará mais aguçada. No amor, a confiança aumenta a cada dia.",
+     "dica": "Dica: escute com atenção antes de opinar.",
+     "numero": 1,
+     "cor": "Rosa"
+    },
+    {
+     "id": "peixes",
+     "nome": "Peixes",
+     "periodo": "19/02 a 20/03",
+     "texto": "Hoje é dia de cuidar do seu cantinho. No amor, deixe o passado para trás e siga em frente.",
+     "dica": "Dica: faça uma boa ação hoje.",
+     "numero": 1,
+     "cor": "Dourado"
+    }
+   ]
+  }
+ ]
+}

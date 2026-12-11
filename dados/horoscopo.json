@@ -1,239 +1,6 @@
 {
- "atualizado_em": "2026-12-10T23:27-03:00",
+ "atualizado_em": "2026-12-11T16:19-03:00",
  "dias": [
-  {
-   "data": "2026-12-10",
-   "signos": [
-    {
-     "id": "aries",
-     "nome": "Áries",
-     "periodo": "21/03 a 19/04",
-     "texto": "Bom dia para mostrar seus talentos. No trabalho, uma conversa pode abrir portas.",
-     "dica": "Dica: faça planos, mas sem ansiedade.",
-     "numero": 25,
-     "cor": "Rosa",
-     "bicho": {
-      "grupo": 6,
-      "nome": "Cabra",
-      "dezenas": [
-       "21",
-       "22",
-       "23",
-       "24"
-      ]
-     }
-    },
-    {
-     "id": "touro",
-     "nome": "Touro",
-     "periodo": "20/04 a 20/05",
-     "texto": "A vida social ganha movimento. No trabalho, confie nos seus instintos.",
-     "dica": "Dica: use uma roupa que te deixa confiante.",
-     "numero": 58,
-     "cor": "Azul",
-     "bicho": {
-      "grupo": 12,
-      "nome": "Elefante",
-      "dezenas": [
-       "45",
-       "46",
-       "47",
-       "48"
-      ]
-     }
-    },
-    {
-     "id": "gemeos",
-     "nome": "Gêmeos",
-     "periodo": "21/05 a 20/06",
-     "texto": "O dia pede atenção ao que realmente importa. No trabalho, o reconhecimento está a caminho.",
-     "dica": "Dica: faça uma oração ou um momento de silêncio.",
-     "numero": 14,
-     "cor": "Laranja",
-     "bicho": {
-      "grupo": 16,
-      "nome": "Leão",
-      "dezenas": [
-       "61",
-       "62",
-       "63",
-       "64"
-      ]
-     }
-    },
-    {
-     "id": "cancer",
-     "nome": "Câncer",
-     "periodo": "21/06 a 22/07",
-     "texto": "Uma decisão importante fica mais fácil. Nas finanças, a fase é de estabilidade.",
-     "dica": "Dica: preste atenção nos sinais ao seu redor.",
-     "numero": 60,
-     "cor": "Branco",
-     "bicho": {
-      "grupo": 4,
-      "nome": "Borboleta",
-      "dezenas": [
-       "13",
-       "14",
-       "15",
-       "16"
-      ]
-     }
-    },
-    {
-     "id": "leao",
-     "nome": "Leão",
-     "periodo": "23/07 a 22/08",
-     "texto": "A persistência vai te levar longe. No trabalho, a persistência faz a diferença.",
-     "dica": "Dica: mantenha a mente aberta.",
-     "numero": 29,
-     "cor": "Lilás",
-     "bicho": {
-      "grupo": 23,
-      "nome": "Urso",
-      "dezenas": [
-       "89",
-       "90",
-       "91",
-       "92"
-      ]
-     }
-    },
-    {
-     "id": "virgem",
-     "nome": "Virgem",
-     "periodo": "23/08 a 22/09",
-     "texto": "O equilíbrio emocional estará a seu favor. No trabalho, a cooperação será essencial.",
-     "dica": "Dica: seja leve com as cobranças.",
-     "numero": 34,
-     "cor": "Vinho",
-     "bicho": {
-      "grupo": 9,
-      "nome": "Cobra",
-      "dezenas": [
-       "33",
-       "34",
-       "35",
-       "36"
-      ]
-     }
-    },
-    {
-     "id": "libra",
-     "nome": "Libra",
-     "periodo": "23/09 a 22/10",
-     "texto": "Você terá facilidade para se expressar. Nas finanças, evite emprestar dinheiro hoje.",
-     "dica": "Dica: faça uma pausa longe do celular.",
-     "numero": 19,
-     "cor": "Dourado",
-     "bicho": {
-      "grupo": 19,
-      "nome": "Pavão",
-      "dezenas": [
-       "73",
-       "74",
-       "75",
-       "76"
-      ]
-     }
-    },
-    {
-     "id": "escorpiao",
-     "nome": "Escorpião",
-     "periodo": "23/10 a 21/11",
-     "texto": "Dia de colher os frutos de um esforço antigo. Nas finanças, a organização traz tranquilidade.",
-     "dica": "Dica: reveja um objetivo antigo.",
-     "numero": 8,
-     "cor": "Amarelo",
-     "bicho": {
-      "grupo": 11,
-      "nome": "Cavalo",
-      "dezenas": [
-       "41",
-       "42",
-       "43",
-       "44"
-      ]
-     }
-    },
-    {
-     "id": "sagitario",
-     "nome": "Sagitário",
-     "periodo": "22/11 a 21/12",
-     "texto": "Você terá jogo de cintura para resolver imprevistos. Nas finanças, priorize o que é essencial.",
-     "dica": "Dica: confie no tempo das coisas.",
-     "numero": 26,
-     "cor": "Vermelho",
-     "bicho": {
-      "grupo": 20,
-      "nome": "Peru",
-      "dezenas": [
-       "77",
-       "78",
-       "79",
-       "80"
-      ]
-     }
-    },
-    {
-     "id": "capricornio",
-     "nome": "Capricórnio",
-     "periodo": "22/12 a 19/01",
-     "texto": "Boas lembranças vão aquecer o coração. No trabalho, uma proposta interessante pode surgir.",
-     "dica": "Dica: arrume uma gaveta e sinta a leveza.",
-     "numero": 41,
-     "cor": "Prata",
-     "bicho": {
-      "grupo": 18,
-      "nome": "Porco",
-      "dezenas": [
-       "69",
-       "70",
-       "71",
-       "72"
-      ]
-     }
-    },
-    {
-     "id": "aquario",
-     "nome": "Aquário",
-     "periodo": "20/01 a 18/02",
-     "texto": "Momento ótimo para fortalecer laços. No trabalho, uma ideia ousada pode dar certo.",
-     "dica": "Dica: faça algo que te deixa feliz.",
-     "numero": 2,
-     "cor": "Turquesa",
-     "bicho": {
-      "grupo": 21,
-      "nome": "Touro",
-      "dezenas": [
-       "81",
-       "82",
-       "83",
-       "84"
-      ]
-     }
-    },
-    {
-     "id": "peixes",
-     "nome": "Peixes",
-     "periodo": "19/02 a 20/03",
-     "texto": "A Lua favorece a calma e a reflexão. No trabalho, uma mudança pode ser positiva.",
-     "dica": "Dica: guarde um trocado no cofrinho.",
-     "numero": 30,
-     "cor": "Verde",
-     "bicho": {
-      "grupo": 24,
-      "nome": "Veado",
-      "dezenas": [
-       "93",
-       "94",
-       "95",
-       "96"
-      ]
-     }
-    }
-   ]
-  },
   {
    "data": "2026-12-11",
    "signos": [
@@ -695,6 +462,239 @@
        "46",
        "47",
        "48"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "data": "2026-12-13",
+   "signos": [
+    {
+     "id": "aries",
+     "nome": "Áries",
+     "periodo": "21/03 a 19/04",
+     "texto": "Um problema antigo começa a se resolver. No amor, a sinceridade fortalece os laços.",
+     "dica": "Dica: faça uma surpresa para alguém.",
+     "numero": 13,
+     "cor": "Amarelo",
+     "bicho": {
+      "grupo": 2,
+      "nome": "Águia",
+      "dezenas": [
+       "05",
+       "06",
+       "07",
+       "08"
+      ]
+     }
+    },
+    {
+     "id": "touro",
+     "nome": "Touro",
+     "periodo": "20/04 a 20/05",
+     "texto": "Hoje você estará mais aberto ao novo. No amor, o diálogo aproxima e acalma o coração.",
+     "dica": "Dica: comece algo novo hoje.",
+     "numero": 55,
+     "cor": "Prata",
+     "bicho": {
+      "grupo": 18,
+      "nome": "Porco",
+      "dezenas": [
+       "69",
+       "70",
+       "71",
+       "72"
+      ]
+     }
+    },
+    {
+     "id": "gemeos",
+     "nome": "Gêmeos",
+     "periodo": "21/05 a 20/06",
+     "texto": "Hoje você estará com a mente mais clara. No amor, um passeio simples pode ser inesquecível.",
+     "dica": "Dica: aprenda com os erros e siga em frente.",
+     "numero": 15,
+     "cor": "Azul",
+     "bicho": {
+      "grupo": 9,
+      "nome": "Cobra",
+      "dezenas": [
+       "33",
+       "34",
+       "35",
+       "36"
+      ]
+     }
+    },
+    {
+     "id": "cancer",
+     "nome": "Câncer",
+     "periodo": "21/06 a 22/07",
+     "texto": "Você estará mais prático e objetivo. No amor, a intuição mostra o caminho certo.",
+     "dica": "Dica: não compare a sua vida com a dos outros.",
+     "numero": 38,
+     "cor": "Rosa",
+     "bicho": {
+      "grupo": 24,
+      "nome": "Veado",
+      "dezenas": [
+       "93",
+       "94",
+       "95",
+       "96"
+      ]
+     }
+    },
+    {
+     "id": "leao",
+     "nome": "Leão",
+     "periodo": "23/07 a 22/08",
+     "texto": "Sua intuição vai mostrar o melhor caminho. No amor, uma surpresa pode mexer com o coração.",
+     "dica": "Dica: diminua o ritmo e aproveite o momento.",
+     "numero": 37,
+     "cor": "Vermelho",
+     "bicho": {
+      "grupo": 19,
+      "nome": "Pavão",
+      "dezenas": [
+       "73",
+       "74",
+       "75",
+       "76"
+      ]
+     }
+    },
+    {
+     "id": "virgem",
+     "nome": "Virgem",
+     "periodo": "23/08 a 22/09",
+     "texto": "A calma vai te ajudar a enxergar soluções. No amor, mostre mais o seu lado divertido.",
+     "dica": "Dica: separe um tempo para a família.",
+     "numero": 17,
+     "cor": "Turquesa",
+     "bicho": {
+      "grupo": 1,
+      "nome": "Avestruz",
+      "dezenas": [
+       "01",
+       "02",
+       "03",
+       "04"
+      ]
+     }
+    },
+    {
+     "id": "libra",
+     "nome": "Libra",
+     "periodo": "23/09 a 22/10",
+     "texto": "Um reencontro pode trazer boas surpresas. No amor, mostre que está presente.",
+     "dica": "Dica: aproveite os pequenos prazeres.",
+     "numero": 25,
+     "cor": "Verde",
+     "bicho": {
+      "grupo": 7,
+      "nome": "Carneiro",
+      "dezenas": [
+       "25",
+       "26",
+       "27",
+       "28"
+      ]
+     }
+    },
+    {
+     "id": "escorpiao",
+     "nome": "Escorpião",
+     "periodo": "23/10 a 21/11",
+     "texto": "O dia pede atenção aos detalhes. No amor, um encontro especial pode acontecer.",
+     "dica": "Dica: converse olhando nos olhos.",
+     "numero": 48,
+     "cor": "Vinho",
+     "bicho": {
+      "grupo": 15,
+      "nome": "Jacaré",
+      "dezenas": [
+       "57",
+       "58",
+       "59",
+       "60"
+      ]
+     }
+    },
+    {
+     "id": "sagitario",
+     "nome": "Sagitário",
+     "periodo": "22/11 a 21/12",
+     "texto": "Você vai conseguir dar conta de tudo com tranquilidade. No amor, o carinho fala mais alto que o orgulho.",
+     "dica": "Dica: anote seus sonhos e metas.",
+     "numero": 42,
+     "cor": "Lilás",
+     "bicho": {
+      "grupo": 21,
+      "nome": "Touro",
+      "dezenas": [
+       "81",
+       "82",
+       "83",
+       "84"
+      ]
+     }
+    },
+    {
+     "id": "capricornio",
+     "nome": "Capricórnio",
+     "periodo": "22/12 a 19/01",
+     "texto": "Hoje você terá energia de sobra. No amor, a parceria fica mais forte.",
+     "dica": "Dica: anote um compromisso importante.",
+     "numero": 59,
+     "cor": "Laranja",
+     "bicho": {
+      "grupo": 16,
+      "nome": "Leão",
+      "dezenas": [
+       "61",
+       "62",
+       "63",
+       "64"
+      ]
+     }
+    },
+    {
+     "id": "aquario",
+     "nome": "Aquário",
+     "periodo": "20/01 a 18/02",
+     "texto": "A tranquilidade volta a fazer parte da sua rotina. No amor, um elogio sincero vai encantar.",
+     "dica": "Dica: evite excesso de doces hoje.",
+     "numero": 59,
+     "cor": "Dourado",
+     "bicho": {
+      "grupo": 11,
+      "nome": "Cavalo",
+      "dezenas": [
+       "41",
+       "42",
+       "43",
+       "44"
+      ]
+     }
+    },
+    {
+     "id": "peixes",
+     "nome": "Peixes",
+     "periodo": "19/02 a 20/03",
+     "texto": "O dia promete boas risadas. No amor, um novo interesse pode surgir.",
+     "dica": "Dica: faça um carinho em um bichinho.",
+     "numero": 57,
+     "cor": "Branco",
+     "bicho": {
+      "grupo": 22,
+      "nome": "Tigre",
+      "dezenas": [
+       "85",
+       "86",
+       "87",
+       "88"
       ]
      }
     }
